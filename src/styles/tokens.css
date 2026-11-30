@@ -1,0 +1,75 @@
+/*
+ * Tokens de diseño de Leak (paleta original).
+ * Fuente: desing_context.md, sección 2 «Paleta y proporción 60 / 30 / 10».
+ *
+ *   60 % Negro metalizado  #121417  fondos y superficies
+ *   30 % Gris niebla       #D9DCE1  texto, iconos y contornos
+ *   10 % Naranja fundido   #FF5A1F  marca, acción principal y acentos
+ *
+ * Los tonos de superficie son variaciones de luminosidad del negro, no colores nuevos.
+ */
+:root {
+  /* Colores de marca: valores exactos. */
+  --color-black-metal: #121417;
+  --color-fog-gray: #d9dce1;
+  --color-molten-orange: #ff5a1f;
+
+  /* Superficies derivadas. */
+  --bg-app: var(--color-black-metal);
+  --bg-inset: #0e1012;
+  --bg-card: #1b1e21;
+  --bg-card-raised: #23272b;
+  --bg-input: #2a2e34;
+  --bg-nav: #171a1d;
+
+  /* Texto e iconos. */
+  --text-primary: var(--color-fog-gray);
+  --text-secondary: rgb(217 220 225 / 80%);
+  --text-muted: rgb(217 220 225 / 62%);
+  --icon-neutral: var(--color-fog-gray);
+  --border-subtle: rgb(217 220 225 / 12%);
+  --border-visible: rgb(217 220 225 / 20%);
+
+  /* Acento. */
+  --accent: var(--color-molten-orange);
+  --accent-hover: #ff6d38;
+  --accent-pressed: #e94e15;
+  --accent-soft: rgb(255 90 31 / 12%);
+  --accent-border: var(--color-molten-orange);
+  /* Gris sobre naranja no llega a 4.5:1; el texto sobre acento es negro metalizado. */
+  --text-on-accent: var(--color-black-metal);
+  --focus-ring: var(--color-fog-gray);
+
+  /* Espaciado: unidad de 4 px. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radios. */
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+
+  /* Tipografía. */
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+
+  /* Elevación: sombras cortas y de baja opacidad (acabado mate). */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 22%);
+  --shadow-accent: 0 6px 18px rgb(255 90 31 / 22%);
+
+  /* Movimiento. */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Ancho máximo del contenido. */
+  --content-max: 1120px;
+}

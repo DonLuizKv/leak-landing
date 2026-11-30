@@ -1,13 +1,10 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LogoMark from '../components/LogoMark.astro';
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Leak</title>
-  </head>
-  <body>
-    <h1>Leak</h1>
-  </body>
-</html>
+<BaseLayout>
+  <main id="descargar" class="container">
+    <LogoMark size={48} title="Leak" />
+  </main>
+</BaseLayout>

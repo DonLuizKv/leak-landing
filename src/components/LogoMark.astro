@@ -1,0 +1,38 @@
+---
+/**
+ * Símbolo de Leak: la forma angular del icono de la app (leak/assets/branding),
+ * redibujada en vector con el naranja fundido de la paleta original.
+ * Decorativo por defecto; pasa `title` para que lo lean los lectores de pantalla.
+ */
+interface Props {
+  size?: number;
+  title?: string;
+  class?: string;
+}
+
+const { size = 28, title, class: className } = Astro.props;
+const gradientId = `leak-mark-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="222 248 580 527"
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF7A45" />
+      <stop offset="0.55" stop-color="#FF5A1F" />
+      <stop offset="1" stop-color="#E84A12" />
+    </linearGradient>
+  </defs>
+  <path
+    fill={`url(#${gradientId})`}
+    d="M315 263H787L748 380L472 642H708L669 760H237L276 642L551 380H276Z"
+  ></path>
+</svg>
