@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LogoMark from '../components/LogoMark.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
 ---
 
 <BaseLayout>
-  <main id="descargar" class="container">
-    <LogoMark size={48} title="Leak" />
+  <SiteHeader />
+  <main>
+    <Hero />
   </main>
 </BaseLayout>

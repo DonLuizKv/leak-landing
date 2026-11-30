@@ -1,0 +1,47 @@
+---
+/** Marca de Leak: símbolo angular + nombre en negrita + pequeño detalle naranja. */
+import LogoMark from './LogoMark.astro';
+
+interface Props {
+  size?: 'md' | 'lg';
+}
+
+const { size = 'md' } = Astro.props;
+---
+
+<span class:list={['brand', `brand-${size}`]}>
+  <LogoMark size={size === 'lg' ? 40 : 28} />
+  <span class="brand-name">Leak<span class="brand-dot" aria-hidden="true"></span></span>
+</span>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-name {
+    position: relative;
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .brand-lg .brand-name {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .brand-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 3px;
+    border-radius: 1px;
+    background: var(--accent);
+    transform: skewX(-18deg);
+  }
+</style>

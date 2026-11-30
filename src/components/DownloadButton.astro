@@ -1,0 +1,22 @@
+---
+/** Botón principal de descarga del APK. Lee la URL y la versión de config.ts. */
+import Icon from './Icon.astro';
+import { release } from '../config';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'Descargar APK' } = Astro.props;
+---
+
+<a
+  class="btn btn-primary btn-lg"
+  href={release.apkUrl}
+  download={release.fileName}
+  type="application/vnd.android.package-archive"
+  aria-label={`${label}, versión ${release.version}, ${release.size}`}
+>
+  <Icon name="download" size={20} />
+  {label}
+</a>

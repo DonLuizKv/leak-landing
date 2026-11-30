@@ -1,0 +1,114 @@
+---
+import AngularDecoration from './AngularDecoration.astro';
+import DownloadButton from './DownloadButton.astro';
+import PhonePreview from './PhonePreview.astro';
+import { release } from '../config';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container inner">
+    <div class="copy">
+      <span class="badge">
+        <span class="dot" aria-hidden="true"></span>
+        Android · v{release.version}
+      </span>
+      <h1 id="hero-title">Tus álbumes, en un solo lugar.</h1>
+      <p class="lead">
+        Leak reúne álbumes de fotos y vídeos en una biblioteca que vive en tu teléfono, con
+        visor y reproductor nativos. Sin cuentas: todo se reproduce en streaming.
+      </p>
+      <div class="actions">
+        <DownloadButton />
+        <a class="btn btn-ghost btn-lg" href="#instalar">Cómo instalar</a>
+      </div>
+      <p class="note">Solo para mayores de 18 años.</p>
+    </div>
+
+    <div class="visual">
+      <AngularDecoration class="deco" />
+      <PhonePreview />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-12) var(--space-16);
+    overflow: hidden;
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    max-width: 540px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(36px, 7vw, 56px);
+    line-height: 1.06;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    font-size: 17px;
+    line-height: 27px;
+    color: var(--text-secondary);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .note {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-muted);
+  }
+
+  .visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-block: var(--space-6);
+  }
+
+  .visual :global(.deco) {
+    position: absolute;
+    top: -8px;
+    right: 50%;
+    width: 220px;
+    margin-right: -190px;
+  }
+
+  .visual :global(.phone) {
+    position: relative;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding-block: var(--space-16) var(--space-24);
+    }
+
+    .inner {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+</style>

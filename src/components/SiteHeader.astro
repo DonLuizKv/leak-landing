@@ -1,0 +1,87 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a href="/" class="home" aria-label="Leak, inicio">
+      <Brand />
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#instalar">Instalar</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ghost cta" href="#descargar">
+      <Icon name="download" size={18} />
+      Descargar
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgb(18 20 23 / 86%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: 64px;
+  }
+
+  .home {
+    text-decoration: none;
+    border-radius: var(--radius-control);
+  }
+
+  nav {
+    margin-left: auto;
+    display: none;
+  }
+
+  nav ul {
+    display: flex;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  nav a:hover {
+    color: var(--text-primary);
+  }
+
+  .cta {
+    margin-left: auto;
+    padding: 0 var(--space-4);
+    font-size: 14px;
+  }
+
+  @media (min-width: 640px) {
+    nav {
+      display: block;
+    }
+
+    .cta {
+      margin-left: 0;
+    }
+  }
+</style>

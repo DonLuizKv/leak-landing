@@ -1,0 +1,31 @@
+---
+/**
+ * Planos diagonales naranjas, como los de los encabezados de Explorar y Ajustes.
+ * Decoración pura: sin eventos y oculta a los lectores de pantalla.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={['angular', className]}
+  viewBox="0 0 240 200"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M150 0h90L170 120h-90Z" fill="#FF5A1F" opacity="0.9"></path>
+  <path d="M206 64h34l-56 96h-34Z" fill="#FF5A1F" opacity="0.45"></path>
+  <path d="M96 24h28L72 112H44Z" fill="#FF5A1F" opacity="0.22"></path>
+  <path d="M188 150h22l-28 50h-22Z" fill="#D9DCE1" opacity="0.12"></path>
+</svg>
+
+<style>
+  .angular {
+    pointer-events: none;
+    user-select: none;
+  }
+</style>
