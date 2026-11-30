@@ -80,12 +80,22 @@ const date = new Intl.DateTimeFormat('es', {
     position: absolute;
     top: 0;
     right: 0;
-    width: 180px;
-    opacity: 0.85;
+    width: 110px;
+    opacity: 0.5;
+    transform: translate(28%, -18%);
+  }
+
+  @media (min-width: 640px) {
+    .panel :global(.deco) {
+      width: 180px;
+      opacity: 0.85;
+      transform: none;
+    }
   }
 
   .head {
     position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: var(--space-4);
@@ -106,6 +116,7 @@ const date = new Intl.DateTimeFormat('es', {
 
   .meta {
     position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-content: start;
