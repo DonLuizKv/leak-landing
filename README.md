@@ -61,7 +61,7 @@ leak-landing/
 
 ## Publicar una versión
 
-El APK no se guarda en este repositorio (`*.apk` está en `.gitignore`). Se sube como asset de una release del repositorio de la app, [DonLuizKv/leak](https://github.com/DonLuizKv/leak/releases), y la página enlaza a él.
+El APK no se guarda en este repositorio (`*.apk` está en `.gitignore`). Se sube como asset de una release de este mismo repositorio, [DonLuizKv/leak-landing](https://github.com/DonLuizKv/leak-landing/releases), y la página enlaza a él. El código de la app vive en un repositorio privado aparte.
 
 1. Compila el APK en el proyecto de la app:
 
@@ -82,16 +82,20 @@ El APK no se guarda en este repositorio (`*.apk` está en `.gitignore`). Se sube
 
    Pégalo en `sha256` de `src/config.ts` o pásalo como `PUBLIC_APK_SHA256` al compilar. Si está vacío, la página no lo muestra. El de la 1.5.1 es `8648d834fd31104ac2039a1843d7f7a84707ae42c07daeeb25ca149308dea537`.
 
-4. Crea la release con el APK en el repositorio de la app, `DonLuizKv/leak`. El nombre del asset debe coincidir con `fileName` de `src/config.ts`:
+4. Crea la release con el APK en este repositorio, `DonLuizKv/leak-landing`. El tag es la versión de la app y el nombre del asset debe coincidir con `fileName` de `src/config.ts`:
 
    ```sh
    gh release create v1.5.1 ../leak/build/app/outputs/flutter-apk/leak-v1.5.1.apk \
-     -R DonLuizKv/leak --title "Leak 1.5.1" --notes "Ver CHANGELOG de la app."
+     -R DonLuizKv/leak-landing --target main --title "Leak 1.5.1" --notes-file notas.md
    ```
+
+   Las notas deben explicar la instalación e incluir el SHA-256 y el aviso +18. No enlaces el repositorio de la app.
 
 5. Compila y despliega el sitio (`npm run build` y sube `dist/`).
 
-La URL por defecto es `https://github.com/DonLuizKv/leak/releases/download/v<versión>/leak-v<versión>.apk`, la de `apkUrl` en `src/config.ts`. Los assets de un repositorio privado no se pueden descargar sin sesión, así que el repositorio `DonLuizKv/leak` tiene que ser público para que funcione la descarga; si no lo es, aloja el APK en otro sitio y usa `PUBLIC_APK_URL`.
+La URL por defecto es `https://github.com/DonLuizKv/leak-landing/releases/download/v<versión>/leak-v<versión>.apk`, la de `apkUrl` en `src/config.ts`. Los assets de un repositorio privado no se pueden descargar sin sesión, así que `DonLuizKv/leak-landing` tiene que ser público para que funcione la descarga. Para alojar el APK en otro sitio, usa `PUBLIC_APK_URL`.
+
+La release de la 1.5.1 ya está publicada: [v1.5.1](https://github.com/DonLuizKv/leak-landing/releases/tag/v1.5.1).
 
 ## Variables de entorno
 
@@ -99,7 +103,7 @@ Son opcionales y se leen al compilar (ver `.env.example`).
 
 | Variable | Uso |
 | --- | --- |
-| `PUBLIC_APK_URL` | URL absoluta del APK. Sustituye la de la release en `DonLuizKv/leak`. |
+| `PUBLIC_APK_URL` | URL absoluta del APK. Sustituye la de la release en `DonLuizKv/leak-landing`. |
 | `PUBLIC_APK_SHA256` | SHA-256 del APK publicado. Tiene prioridad sobre `sha256` de `config.ts` si está definida. |
 
 ## Despliegue
