@@ -1,5 +1,49 @@
 @import './tokens.css';
 
+/*
+ * Fuentes de la app (leak/assets/fonts), servidas desde public/fonts con sus
+ * licencias SIL OFL 1.1. Instrument Serif solo tiene peso 400: nunca va en negrita.
+ */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/SpaceGrotesk-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/SpaceGrotesk-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/SpaceGrotesk-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/InstrumentSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/InstrumentSerif-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -16,12 +60,13 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-sans);
+  font-family: var(--font-text);
+  /* bodyLarge: 16 / 24. */
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 24px;
+  font-weight: 400;
   color: var(--text-primary);
-  /* Degradado muy sutil hacia un negro más profundo. */
-  background: linear-gradient(180deg, var(--bg-app) 0%, var(--bg-inset) 100%) fixed;
+  background: var(--bg-app);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -36,6 +81,7 @@ p {
 h1,
 h2,
 h3 {
+  font-weight: 400;
   text-wrap: balance;
 }
 
@@ -56,7 +102,7 @@ svg {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 ::selection {
@@ -77,89 +123,128 @@ svg {
   }
 }
 
+/* Tipografía (escala de app_theme.dart). */
+
+/* displayMedium: títulos de página (PageHeading). */
+.display {
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 48px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+/* labelMedium: micro líneas en mayúsculas, escritas así en el propio texto. */
+.micro {
+  font-family: var(--font-text);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+  color: var(--text-secondary);
+}
+
+/* SectionHeader: micro línea con un cuadrado verde de 4×4. */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.section-label::before {
+  content: '';
+  flex: none;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+
 /* Botones. Área táctil mínima de 44 px. */
 .btn {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding: 0 var(--space-5);
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1;
+  padding: 0 22px;
+  border: 0;
+  background: none;
+  font-family: var(--font-text);
+  /* labelLarge: 13 / 16, peso 500. */
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
 }
 
+/* Capa de estado al pasar el ratón y al pulsar, como en Material 3. */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.btn:hover::after {
+  opacity: 0.08;
+}
+
+.btn:active::after {
+  opacity: 0.12;
+}
+
+/*
+ * FilledButton: verde con texto berenjena y las esquinas superior derecha e
+ * inferior izquierda cortadas (AppShapes.cut(10)). El corte va en ::before para
+ * que el anillo de foco del enlace no quede recortado.
+ */
 .btn-primary {
-  background: var(--accent);
   color: var(--text-on-accent);
-  box-shadow: var(--shadow-accent);
 }
 
-.btn-primary:hover {
-  background: var(--accent-hover);
+.btn-primary::before,
+.btn-primary::after {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
 }
 
-.btn-primary:active {
-  background: var(--accent-pressed);
-  transform: translateY(1px);
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--accent);
 }
 
-.btn-ghost {
-  background: var(--bg-card);
-  border-color: var(--border-visible);
+/* OutlinedButton: línea fina y radio 2. */
+.btn-outline {
   color: var(--text-primary);
-}
-
-.btn-ghost:hover {
-  background: var(--bg-card-raised);
+  border: 1px solid var(--border-visible);
+  border-radius: var(--radius-control);
 }
 
 .btn-lg {
   min-height: 52px;
   padding: 0 var(--space-6);
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 20px;
 }
 
-/* Tarjeta base. */
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-}
-
-/* Badge en cápsula. */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 26px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-visible);
-  border-radius: var(--radius-pill);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  color: var(--text-secondary);
-}
-
-.badge-accent {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--text-primary);
-}
-
-/* Encabezado de sección. */
+/* SectionTitle: título serif headlineMedium con la acción «etiqueta →». */
 .section {
   padding-block: var(--space-16);
 }
@@ -172,21 +257,53 @@ svg {
 
 .section-head {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin-bottom: var(--space-8);
-  max-width: 560px;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
 }
 
 .section-title {
-  font-size: 28px;
+  font-family: var(--font-display);
+  /* headlineMedium: 30 / 34; displaySmall (38 / 42) desde 768 px. */
+  font-size: 30px;
   line-height: 34px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 38px;
+    line-height: 42px;
+    letter-spacing: -0.3px;
+  }
+}
+
+.section-action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.section-action:hover {
+  color: var(--text-primary);
 }
 
 .section-lead {
-  font-size: 16px;
-  line-height: 24px;
+  max-width: 560px;
   color: var(--text-secondary);
 }
 
@@ -207,11 +324,11 @@ svg {
   left: var(--space-4);
   top: -100px;
   z-index: 100;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
   background: var(--accent);
   color: var(--text-on-accent);
-  font-weight: 600;
-  border-radius: var(--radius-control);
+  font-size: 13px;
+  font-weight: 500;
   text-decoration: none;
 }
 

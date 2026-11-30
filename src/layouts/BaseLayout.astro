@@ -1,5 +1,4 @@
 ---
-import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { site } from '../config';
 
@@ -17,13 +16,27 @@ const { title = `${site.name} · ${site.tagline}`, description = site.descriptio
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#121417" />
+    <meta name="theme-color" content="#2B1D2F" />
     <!-- Contenido para adultos: no indexar ni mostrar en buscadores. -->
     <meta name="robots" content="noindex, nofollow" />
     <meta name="rating" content="adult" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/InstrumentSerif-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/SpaceGrotesk-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

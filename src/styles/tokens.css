@@ -1,73 +1,72 @@
 /*
- * Tokens de diseño de Leak (paleta original).
- * Fuente: desing_context.md, sección 2 «Paleta y proporción 60 / 30 / 10».
+ * Tokens de diseño de Leak: paleta oficial «Leak».
+ * Fuente: leak/docs/DESIGN.md, sección «Paleta» (valores exactos en
+ * leak/lib/core/theme/leak_palette.dart, `LeakPalette.leak`).
  *
- *   60 % Negro metalizado  #121417  fondos y superficies
- *   30 % Gris niebla       #D9DCE1  texto, iconos y contornos
- *   10 % Naranja fundido   #FF5A1F  marca, acción principal y acentos
+ *   60 % Noche berenjena  #2B1D2F  fondos y superficies
+ *   30 % Crema almendra   #E8DCC6  texto, iconos y líneas finas
+ *   10 % Verde voltio     #B6F500  botón principal, insignias, selección y marca
  *
- * Los tonos de superficie son variaciones de luminosidad del negro, no colores nuevos.
+ * Las superficies son pasos tonales de berenjena, no colores nuevos. No se usan
+ * las paletas Océano ni Limón.
  */
 :root {
-  /* Colores de marca: valores exactos. */
-  --color-black-metal: #121417;
-  --color-fog-gray: #d9dce1;
-  --color-molten-orange: #ff5a1f;
+  /* Colores de marca (AppColors). */
+  --color-noche-berenjena: #2b1d2f;
+  --color-crema-almendra: #e8dcc6;
+  --color-verde-voltio: #b6f500;
 
-  /* Superficies derivadas. */
-  --bg-app: var(--color-black-metal);
-  --bg-inset: #0e1012;
-  --bg-card: #1b1e21;
-  --bg-card-raised: #23272b;
-  --bg-input: #2a2e34;
-  --bg-nav: #171a1d;
+  /* Superficies derivadas (ColorScheme.surface*). */
+  --bg-app: var(--color-noche-berenjena); /* surface */
+  --bg-inset: #221725; /* surfaceContainerLowest */
+  --bg-nav: #261a2a; /* surfaceContainerLow */
+  --bg-card: #33233a; /* surfaceContainer */
+  --bg-card-raised: #3b2a42; /* surfaceContainerHigh */
+  --bg-input: #44324b; /* surfaceContainerHighest */
 
   /* Texto e iconos. */
-  --text-primary: var(--color-fog-gray);
-  --text-secondary: rgb(217 220 225 / 80%);
-  --text-muted: rgb(217 220 225 / 62%);
-  --icon-neutral: var(--color-fog-gray);
-  --border-subtle: rgb(217 220 225 / 12%);
-  --border-visible: rgb(217 220 225 / 20%);
+  --text-primary: var(--color-crema-almendra); /* onSurface */
+  --text-secondary: #b3a79c; /* onSurfaceVariant, crema al 72 % */
+  --text-muted: #938682; /* crema al 55 % */
+  --border-subtle: rgb(232 220 198 / 12%); /* outlineVariant */
+  --border-visible: rgb(232 220 198 / 22%); /* outline */
 
-  /* Acento. */
-  --accent: var(--color-molten-orange);
-  --accent-hover: #ff6d38;
-  --accent-pressed: #e94e15;
-  --accent-soft: rgb(255 90 31 / 12%);
-  --accent-border: var(--color-molten-orange);
-  /* Gris sobre naranja no llega a 4.5:1; el texto sobre acento es negro metalizado. */
-  --text-on-accent: var(--color-black-metal);
-  --focus-ring: var(--color-fog-gray);
+  /* Acento (10 %). */
+  --accent: var(--color-verde-voltio); /* primary */
+  --accent-soft: rgb(182 245 0 / 14%); /* voltioSoft */
+  /* Texto e iconos sobre verde: berenjena (12:1). */
+  --text-on-accent: var(--color-noche-berenjena); /* onPrimary */
+  --focus-ring: var(--color-crema-almendra);
 
-  /* Espaciado: unidad de 4 px. */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
+  /* Degradado de marca: solo en la marca de Leak (brandGradient). */
+  --brand-1: #d4ff4d;
+  --brand-2: #b6f500;
+  --brand-3: #8fc400;
+
+  /* Espaciado (AppSpacing) y pasos mayores para la web. */
+  --space-1: 4px; /* xs */
+  --space-2: 8px; /* sm */
+  --space-3: 12px; /* md */
+  --space-4: 16px; /* lg */
+  --space-5: 20px; /* xl, page */
+  --space-6: 24px; /* xxl, section */
   --space-8: 32px;
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
 
-  /* Radios. */
-  --radius-control: 12px;
-  --radius-card: 18px;
-  --radius-pill: 999px;
+  /* Formas (AppRadii, AppShapes.cut). */
+  --radius-tile: 2px;
+  --radius-control: 2px;
+  --cut: 10px;
 
-  /* Tipografía. */
-  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Tipografía (AppFonts). */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-text: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
-
-  /* Elevación: sombras cortas y de baja opacidad (acabado mate). */
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 22%);
-  --shadow-accent: 0 6px 18px rgb(255 90 31 / 22%);
 
   /* Movimiento. */
   --duration-fast: 150ms;
-  --duration-base: 200ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
   /* Ancho máximo del contenido. */
