@@ -2,7 +2,7 @@
 
 Página de descarga de **Leak**, la app para Android que reúne álbumes de fotos y vídeos en una biblioteca local con visor y reproductor nativos. Es un sitio estático hecho con [Astro](https://astro.build): una sola página, sin JavaScript en el cliente, con el botón para descargar el APK.
 
-El diseño usa la paleta original de Leak (negro metalizado, gris niebla y naranja fundido). Las decisiones de diseño están en [`docs/DESIGN.md`](docs/DESIGN.md).
+El diseño sigue el sistema de diseño actual de la app con su paleta oficial, **Leak** (noche berenjena, crema almendra y verde voltio), sus fuentes (Instrument Serif y Space Grotesk) y sus componentes. Las decisiones y de dónde sale cada valor están en [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Requisitos
 
@@ -27,32 +27,36 @@ En Windows, si PowerShell bloquea `npm` por la política de ejecución, usa `npm
 leak-landing/
 ├── astro.config.mjs        Salida estática
 ├── public/
-│   └── favicon.svg         Símbolo de Leak sobre negro metalizado
+│   ├── favicon.svg         Marca de Leak sobre noche berenjena
+│   └── fonts/              Space Grotesk e Instrument Serif de la app, con sus licencias OFL
 ├── src/
-│   ├── config.ts           Versión, fecha, tamaño y URL del APK (lo único que cambia en cada versión)
+│   ├── config.ts           Versión, fecha, tamaño, URL y SHA-256 del APK (lo único que cambia en cada versión)
 │   ├── env.d.ts            Tipos de las variables PUBLIC_*
+│   ├── assets/
+│   │   └── biblioteca.jpeg Captura real de la pantalla Biblioteca (astro:assets la convierte a WebP)
 │   ├── layouts/
-│   │   └── BaseLayout.astro  <head>, metadatos, fuente Inter y estilos globales
+│   │   └── BaseLayout.astro  <head>, metadatos, precarga de fuentes y estilos globales
 │   ├── pages/
 │   │   └── index.astro     Composición de la página
 │   ├── components/
-│   │   ├── SiteHeader.astro      Cabecera fija con la marca y el acceso a la descarga
-│   │   ├── Hero.astro            Mensaje principal, botón de descarga y vista previa
-│   │   ├── PhonePreview.astro    Pantalla Biblioteca recreada con los tokens (no es una captura)
-│   │   ├── Features.astro        Funciones de la app y bloque de privacidad
-│   │   ├── Install.astro         Pasos para instalar el APK
-│   │   ├── Download.astro        Panel de descarga con versión, fecha, tamaño y SHA-256
-│   │   ├── SiteFooter.astro      Marca, aviso +18 y malla decorativa
-│   │   ├── DownloadButton.astro  Botón principal (lee config.ts)
-│   │   ├── Brand.astro           Símbolo + nombre «Leak»
-│   │   ├── LogoMark.astro        Símbolo angular en SVG
-│   │   ├── AngularDecoration.astro  Planos diagonales naranjas
-│   │   └── Icon.astro            Iconos lineales de 24 px
+│   │   ├── SiteHeader.astro      Barra superior con LeakLogo y botón cuadrado de descarga
+│   │   ├── Hero.astro            Titular serif, botón de descarga, panel de datos y marca en contorno
+│   │   ├── AppScreen.astro       Captura de la Biblioteca en un marco recto
+│   │   ├── Sources.astro         Franja con EroMe, Bunkr y Turbo
+│   │   ├── Features.astro        Funciones como las tarjetas numeradas de Ajustes y aviso de privacidad
+│   │   ├── Install.astro         Pasos para instalar el APK como el índice de categorías
+│   │   ├── Download.astro        Panel de descarga con versión, tamaño, fecha y SHA-256
+│   │   ├── SiteFooter.astro      Pie de Ajustes: marca, versión y aviso +18
+│   │   ├── DownloadButton.astro  Botón principal con esquinas cortadas (lee config.ts)
+│   │   ├── Brand.astro           LeakLogo: marca + «Leak» en serif cursiva + barra verde
+│   │   ├── LogoMark.astro        LeakMark: la «Z» angular con el degradado de marca
+│   │   ├── Watermark.astro       LeakWatermark: la marca en contorno crema muy tenue
+│   │   └── Icon.astro            Iconos lineales de 24 px con remates rectos
 │   └── styles/
-│       ├── tokens.css      Colores, espaciado, radios, tipografía y movimiento
-│       └── global.css      Reset, botones, tarjetas, badges y secciones
+│       ├── tokens.css      Paleta Leak, espaciado, formas, fuentes y movimiento
+│       └── global.css      @font-face, reset, escala tipográfica, botones y secciones
 └── docs/
-    └── DESIGN.md           Cómo se aplica el contexto de diseño de Leak
+    └── DESIGN.md           Cómo se aplica leak/docs/DESIGN.md a la landing
 ```
 
 ## Publicar una versión
@@ -66,17 +70,17 @@ El APK no se guarda en este repositorio (`*.apk` está en `.gitignore`). Se sube
    flutter build apk --release
    ```
 
-   El archivo queda en `build/app/outputs/flutter-apk/` (por ejemplo, `leak-v1.5.1.apk`).
+   El archivo queda en `build/app/outputs/flutter-apk/` (por ejemplo, `leak-v1.5.1.apk`; el de la 1.5.1 pesa 60 275 582 bytes, unos 58 MB).
 
 2. Actualiza `src/config.ts` con la versión de `leak/pubspec.yaml` (sin el `+build`), la fecha de `leak/CHANGELOG.md` y el tamaño aproximado del archivo.
 
-3. Calcula el SHA-256 para que los usuarios puedan verificar la descarga (opcional):
+3. Calcula el SHA-256 para que los usuarios puedan verificar la descarga:
 
    ```powershell
    (Get-FileHash ..\leak\build\app\outputs\flutter-apk\leak-v1.5.1.apk -Algorithm SHA256).Hash.ToLower()
    ```
 
-   Pégalo en `sha256` de `src/config.ts` o pásalo como `PUBLIC_APK_SHA256` al compilar. Si está vacío, la página no lo muestra.
+   Pégalo en `sha256` de `src/config.ts` o pásalo como `PUBLIC_APK_SHA256` al compilar. Si está vacío, la página no lo muestra. El de la 1.5.1 es `8648d834fd31104ac2039a1843d7f7a84707ae42c07daeeb25ca149308dea537`.
 
 4. Crea la release con el APK. El nombre del asset debe coincidir con `fileName` de `src/config.ts`:
 
@@ -87,7 +91,7 @@ El APK no se guarda en este repositorio (`*.apk` está en `.gitignore`). Se sube
 
 5. Compila y despliega el sitio (`npm run build` y sube `dist/`).
 
-La URL por defecto es `https://github.com/DonLuizKv/leak-landing/releases/download/v<versión>/leak-v<versión>.apk`. Los assets de un repositorio privado no se pueden descargar sin sesión: si el repositorio es privado, aloja el APK en otro sitio y usa `PUBLIC_APK_URL`.
+La URL por defecto es `https://github.com/DonLuizKv/leak-landing/releases/download/v<versión>/leak-v<versión>.apk`, la de `apkUrl` en `src/config.ts`. Los assets de un repositorio privado no se pueden descargar sin sesión, así que este repositorio tiene que ser público para que funcione la descarga; si no lo es, aloja el APK en otro sitio y usa `PUBLIC_APK_URL`.
 
 ## Variables de entorno
 
@@ -95,7 +99,7 @@ Son opcionales y se leen al compilar (ver `.env.example`).
 
 | Variable | Uso |
 | --- | --- |
-| `PUBLIC_APK_URL` | URL absoluta del APK. Sustituye la de GitHub Releases. |
+| `PUBLIC_APK_URL` | URL absoluta del APK. Sustituye la de GitHub Releases de este repositorio. |
 | `PUBLIC_APK_SHA256` | SHA-256 del APK publicado. Tiene prioridad sobre `sha256` de `config.ts` si está definida. |
 
 ## Despliegue
