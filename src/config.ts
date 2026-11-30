@@ -15,14 +15,19 @@ export const release = {
   /** Nombre del archivo que se descarga. */
   fileName: `leak-v${version}.apk`,
   /**
-   * URL del APK. Por defecto apunta al asset de GitHub Releases de este
-   * repositorio; se puede sustituir en la compilación con PUBLIC_APK_URL.
+   * URL del APK. Por defecto apunta al asset de la release en el repositorio de la
+   * app (DonLuizKv/leak); se puede sustituir en la compilación con PUBLIC_APK_URL.
    */
   apkUrl:
     import.meta.env.PUBLIC_APK_URL ||
-    `https://github.com/DonLuizKv/leak-landing/releases/download/v${version}/leak-v${version}.apk`,
-  /** SHA-256 del APK publicado. Si está vacío, la página no lo muestra. */
-  sha256: import.meta.env.PUBLIC_APK_SHA256 || '',
+    `https://github.com/DonLuizKv/leak/releases/download/v${version}/leak-v${version}.apk`,
+  /**
+   * SHA-256 del APK publicado (Get-FileHash del leak-v1.5.1.apk de la release).
+   * PUBLIC_APK_SHA256 lo sustituye. Si está vacío, la página no lo muestra.
+   */
+  sha256:
+    import.meta.env.PUBLIC_APK_SHA256 ||
+    '8648d834fd31104ac2039a1843d7f7a84707ae42c07daeeb25ca149308dea537',
 } as const;
 
 export const site = {
