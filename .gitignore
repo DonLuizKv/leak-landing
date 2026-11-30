@@ -1,0 +1,25 @@
+# Salida de compilación
+dist/
+
+# Tipos generados por Astro
+.astro/
+
+# Dependencias
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variables de entorno
+.env
+.env.production
+
+# APKs: se publican en GitHub Releases, no en el repositorio
+*.apk
+
+# Sistema
+.DS_Store
+Thumbs.db
