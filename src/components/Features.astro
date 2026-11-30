@@ -1,36 +1,37 @@
 ---
-import Icon, { type IconName } from './Icon.astro';
+/**
+ * Funciones como las SettingsCard de Ajustes: número «01» en micro, título serif
+ * headlineSmall, descripción, insignia verde opcional con esquinas cortadas y
+ * una flecha ↗, separadas por líneas finas y sin caja. Debajo, la caja de línea
+ * fina con barra verde a la izquierda del aviso de vista previa del álbum.
+ */
+import Icon from './Icon.astro';
 
-const features: { icon: IconName; title: string; text: string }[] = [
+const features: { title: string; text: string; badge?: string }[] = [
   {
-    icon: 'library',
     title: 'Biblioteca',
     text: 'Guarda álbumes y ordénalos por categorías. Elige entre cuadrícula, mosaico o lista.',
   },
   {
-    icon: 'search',
     title: 'Explorar',
     text: 'Busca en todas tus fuentes a la vez o entra por categoría y abre el catálogo completo.',
   },
   {
-    icon: 'play',
     title: 'Visor y reproductor',
     text: 'Fotos con zoom y pase de diapositivas. Vídeos con gestos, velocidad 2× y lista de reproducción.',
   },
   {
-    icon: 'broadcast',
     title: 'Fuentes',
     text: 'EroMe, Bunkr y Turbo. Activa solo las que quieras usar desde Ajustes.',
+    badge: '3 FUENTES',
   },
   {
-    icon: 'cloudUp',
     title: 'Copia de seguridad',
     text: 'Exporta tu biblioteca a un archivo JSON y restáurala en otro teléfono.',
   },
   {
-    icon: 'moon',
-    title: 'Modo AMOLED',
-    text: 'Negro puro para pantallas OLED, con la misma interfaz oscura de siempre.',
+    title: 'Negro puro',
+    text: 'Modo AMOLED para pantallas OLED, con la misma interfaz de siempre.',
   },
 ];
 ---
@@ -38,98 +39,126 @@ const features: { icon: IconName; title: string; text: string }[] = [
 <section id="funciones" class="section" aria-labelledby="funciones-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="funciones-title" class="section-title">Qué hace Leak</h2>
-      <p class="section-lead">
-        Una app pensada para ver y organizar, no para acumular archivos.
-      </p>
+      <p class="micro section-label">FUNCIONES · {String(features.length).padStart(2, '0')}</p>
+      <div class="section-title-row">
+        <h2 id="funciones-title" class="section-title">Qué hace Leak</h2>
+        <a class="section-action" href="#descargar">
+          Descargar <Icon name="arrowRight" size={16} />
+        </a>
+      </div>
+      <p class="section-lead">Una app pensada para ver y organizar, no para acumular archivos.</p>
     </div>
 
-    <ul class="grid">
+    <ol class="cards">
       {
-        features.map((f) => (
-          <li class="card feature">
-            <span class="icon">
-              <Icon name={f.icon} size={24} />
+        features.map((f, i) => (
+          <li class="card">
+            <span class="micro index" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
             </span>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
+            <div class="body">
+              <h3>
+                {f.title}
+                {f.badge && <span class="badge">{f.badge}</span>}
+              </h3>
+              <p>{f.text}</p>
+            </div>
+            <Icon name="arrowUpRight" size={18} class="arrow" />
           </li>
         ))
       }
-    </ul>
+    </ol>
 
-    <div class="card privacy">
-      <span class="icon accent">
-        <Icon name="shield" size={24} />
-      </span>
-      <div>
-        <h3>Sin cuentas ni notificaciones</h3>
-        <p>
-          En el teléfono solo se guarda el JSON de tu biblioteca. Las fotos y los vídeos se ven en
-          streaming y no ocupan espacio.
-        </p>
-      </div>
-    </div>
+    <aside class="notice" aria-labelledby="privacidad-title">
+      <h3 id="privacidad-title">Sin cuentas ni notificaciones</h3>
+      <p>
+        En el teléfono solo se guarda el JSON de tu biblioteca, que es también la copia de
+        seguridad. Las fotos y los vídeos se ven en streaming y no ocupan espacio.
+      </p>
+    </aside>
   </div>
 </section>
 
 <style>
-  .grid {
+  .cards {
     display: grid;
-    gap: var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--border-subtle);
   }
 
-  @media (min-width: 640px) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 900px) {
+    .cards {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-12);
     }
   }
 
-  @media (min-width: 960px) {
-    .grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .feature {
+  .card {
+    position: relative;
     display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    padding: var(--space-5);
-    transition: border-color var(--duration-base) var(--ease-standard);
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 0 var(--space-3);
+    align-items: start;
+    min-height: 76px;
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  .feature:hover {
-    border-color: var(--border-visible);
+  /* Al pasar el ratón, el borde inferior se vuelve verde de izquierda a derecha. */
+  .card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 400ms var(--ease-standard);
   }
 
-  .icon {
+  .card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .index {
+    padding-top: 9px;
+    color: var(--text-muted);
+  }
+
+  .body {
     display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-bottom: var(--space-2);
-    background: var(--bg-card-raised);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control);
-    color: var(--icon-neutral);
+    gap: var(--space-1);
   }
 
-  .icon.accent {
-    flex: none;
-    margin-bottom: 0;
-    background: var(--accent-soft);
-    border-color: rgb(255 90 31 / 40%);
-    color: var(--accent);
-  }
-
+  /* headlineSmall: 26 / 30. */
   h3 {
-    font-size: 16px;
-    line-height: 21px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) 10px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  /* Insignia verde con esquinas cortadas (AppShapes.cut(6)), labelSmall. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 var(--space-2);
+    background: var(--accent);
+    color: var(--text-on-accent);
+    font-family: var(--font-text);
+    font-size: 11px;
+    line-height: 14px;
     font-weight: 700;
+    letter-spacing: 0.4px;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
   }
 
   p {
@@ -138,18 +167,32 @@ const features: { icon: IconName; title: string; text: string }[] = [
     color: var(--text-secondary);
   }
 
-  .privacy {
-    display: flex;
-    gap: var(--space-4);
-    align-items: flex-start;
-    margin-top: var(--space-3);
-    padding: var(--space-5);
-    /* Fondo ligeramente cálido, como la subtarjeta anidada de Ajustes. */
-    background: linear-gradient(90deg, rgb(255 90 31 / 7%), transparent 60%), var(--bg-card);
+  .card :global(.arrow) {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    transition: transform var(--duration-fast) var(--ease-standard);
   }
 
-  .privacy div {
+  .card:hover :global(.arrow) {
+    transform: translate(2px, -2px);
+  }
+
+  /* Caja de línea fina con una barra verde a la izquierda. */
+  .notice {
     display: grid;
     gap: var(--space-1);
+    max-width: 640px;
+    margin-top: var(--space-8);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--border-subtle);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--radius-tile);
+  }
+
+  .notice h3 {
+    font-family: var(--font-text);
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
   }
 </style>

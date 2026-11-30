@@ -1,94 +1,93 @@
 ---
+/**
+ * Pie como el de Ajustes: LeakMark de 44 px, «Leak» en serif cursiva, la
+ * versión y «Gestor de álbumes multimedia» sobre LeakWatermark.
+ */
 import LogoMark from './LogoMark.astro';
+import Watermark from './Watermark.astro';
 import { release, site } from '../config';
 
 const year = new Date(release.date).getUTCFullYear();
 ---
 
 <footer class="site-footer">
-  <svg class="mesh" viewBox="0 0 320 200" fill="none" aria-hidden="true" focusable="false">
-    {
-      Array.from({ length: 9 }, (_, i) => (
-        <path
-          d={`M0 ${200 - i * 14} C 80 ${150 - i * 14}, 160 ${230 - i * 14}, 320 ${120 - i * 14}`}
-          stroke="#FF5A1F"
-          stroke-width="1"
-          opacity={0.08 + i * 0.03}
-        />
-      ))
-    }
-  </svg>
+  <Watermark class="footer-mark" />
 
   <div class="container inner">
     <div class="identity">
-      <LogoMark size={32} />
+      <LogoMark size={44} />
       <div>
-        <p class="name">Leak <span class="version">v{release.version}</span></p>
-        <p class="tagline">{site.tagline}</p>
+        <p class="name">Leak</p>
+        <p class="micro version">V{release.version} · {site.tagline.toUpperCase()}</p>
       </div>
     </div>
 
     <p class="legal">
-      Contenido para mayores de 18 años. Leak no aloja fotos ni vídeos: muestra lo que publican
-      las fuentes que activas.
+      Contenido para mayores de 18 años. Leak no aloja fotos ni vídeos: muestra lo que publican las
+      fuentes que activas.
     </p>
 
-    <p class="copy">© {year} Leak</p>
+    <p class="micro copy">© {year} LEAK</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
     position: relative;
-    overflow: hidden;
+    overflow: clip;
     border-top: 1px solid var(--border-subtle);
     background: var(--bg-inset);
   }
 
-  .mesh {
+  .site-footer :global(.footer-mark) {
     position: absolute;
-    right: -40px;
-    bottom: -20px;
-    width: 360px;
-    pointer-events: none;
+    right: -60px;
+    bottom: -80px;
+    width: 340px;
+    max-width: none;
   }
 
   .inner {
     position: relative;
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
     padding-block: var(--space-12);
   }
 
   .identity {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-4);
   }
 
   .name {
-    font-size: 16px;
-    line-height: 21px;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 38px;
+    line-height: 42px;
   }
 
-  .version {
-    margin-left: 4px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-  }
-
-  .tagline,
-  .legal,
+  .version,
   .copy {
-    font-size: 13px;
-    line-height: 18px;
     color: var(--text-muted);
   }
 
   .legal {
     max-width: 520px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 900px) {
+    .inner {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--space-12);
+    }
+
+    .legal {
+      justify-self: center;
+    }
   }
 </style>

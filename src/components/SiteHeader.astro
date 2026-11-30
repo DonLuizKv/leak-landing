@@ -1,4 +1,10 @@
 ---
+/**
+ * Barra superior como la de la Biblioteca: LeakLogo a la izquierda y un
+ * LeakIconButton (44×44, relleno surfaceContainer, línea fina) para ir a la
+ * descarga. Relleno surfaceContainerLow al 94 % con desenfoque de 16 px, como
+ * la barra de navegación de la app.
+ */
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
 ---
@@ -10,13 +16,13 @@ import Icon from './Icon.astro';
     </a>
     <nav aria-label="Secciones">
       <ul>
-        <li><a href="#funciones">Funciones</a></li>
-        <li><a href="#instalar">Instalar</a></li>
+        <li><a class="micro" href="#funciones">FUNCIONES</a></li>
+        <li><a class="micro" href="#instalar">INSTALAR</a></li>
       </ul>
     </nav>
-    <a class="btn btn-ghost cta" href="#descargar">
-      <Icon name="download" size={18} />
-      Descargar
+    <a class="icon-btn" href="#descargar" aria-label="Descargar">
+      <Icon name="download" size={20} />
+      <span class="icon-btn-label micro" aria-hidden="true">DESCARGAR</span>
     </a>
   </div>
 </header>
@@ -26,9 +32,9 @@ import Icon from './Icon.astro';
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgb(18 20 23 / 86%);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgb(38 26 42 / 94%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -36,43 +42,82 @@ import Icon from './Icon.astro';
     display: flex;
     align-items: center;
     gap: var(--space-6);
-    min-height: 64px;
+    min-height: 68px;
   }
 
   .home {
     text-decoration: none;
-    border-radius: var(--radius-control);
   }
 
   nav {
-    margin-left: auto;
     display: none;
+    margin-left: auto;
   }
 
   nav ul {
     display: flex;
-    gap: var(--space-6);
+    gap: var(--space-8);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   nav a {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-secondary);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-muted);
     text-decoration: none;
     transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  /* Subrayado verde de 2 px, como la pestaña seleccionada (FilterTabs). */
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-fast) var(--ease-standard);
   }
 
   nav a:hover {
     color: var(--text-primary);
   }
 
-  .cta {
+  nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 44px;
+    height: 44px;
     margin-left: auto;
-    padding: 0 var(--space-4);
-    font-size: 14px;
+    padding: 0 var(--space-3);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .icon-btn:hover {
+    border-color: var(--border-visible);
+  }
+
+  .icon-btn-label {
+    display: none;
+    color: var(--text-primary);
   }
 
   @media (min-width: 640px) {
@@ -80,8 +125,13 @@ import Icon from './Icon.astro';
       display: block;
     }
 
-    .cta {
+    .icon-btn {
       margin-left: 0;
+      padding: 0 var(--space-4);
+    }
+
+    .icon-btn-label {
+      display: inline;
     }
   }
 </style>

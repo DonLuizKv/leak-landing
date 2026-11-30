@@ -1,72 +1,122 @@
 ---
-import AngularDecoration from './AngularDecoration.astro';
+/**
+ * Portada: el lenguaje de PageHeading a escala de cartel. Micro línea en
+ * mayúsculas, titular en Instrument Serif con la segunda línea en cursiva y la
+ * barra verde del logotipo, el botón principal con esquinas cortadas y un panel
+ * de datos con líneas finas como el de Ajustes. Detrás, la marca en contorno
+ * (LeakWatermark) a gran escala.
+ */
+import AppScreen from './AppScreen.astro';
 import DownloadButton from './DownloadButton.astro';
-import PhonePreview from './PhonePreview.astro';
+import Watermark from './Watermark.astro';
 import { release } from '../config';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
+  <Watermark class="hero-mark" draw />
+
   <div class="container inner">
     <div class="copy">
-      <span class="badge">
-        <span class="dot" aria-hidden="true"></span>
-        Android · v{release.version}
-      </span>
-      <h1 id="hero-title">Tus álbumes, en un solo lugar.</h1>
-      <p class="lead">
-        Leak reúne álbumes de fotos y vídeos en una biblioteca que vive en tu teléfono, con
-        visor y reproductor nativos. Sin cuentas: todo se reproduce en streaming.
+      <p class="micro section-label reveal" style="--d: 0ms">
+        ANDROID · APK · V{release.version}
       </p>
-      <div class="actions">
+
+      <h1 id="hero-title" class="reveal" style="--d: 80ms">
+        Tus álbumes,
+        <em>en un solo lugar<span class="slash" aria-hidden="true"></span></em>
+      </h1>
+
+      <p class="lead reveal" style="--d: 160ms">
+        Leak reúne álbumes de fotos y vídeos en una biblioteca que vive en tu teléfono, con visor
+        y reproductor nativos. Sin cuentas: todo se reproduce en streaming.
+      </p>
+
+      <div class="actions reveal" style="--d: 240ms">
         <DownloadButton />
-        <a class="btn btn-ghost btn-lg" href="#instalar">Cómo instalar</a>
+        <a class="btn btn-outline btn-lg" href="#instalar">Cómo instalar</a>
       </div>
-      <p class="note">Solo para mayores de 18 años.</p>
+
+      <dl class="facts reveal" style="--d: 320ms">
+        <div>
+          <dt class="micro">TAMAÑO</dt>
+          <dd>{release.size}</dd>
+        </div>
+        <div>
+          <dt class="micro">CUENTAS</dt>
+          <dd>Ninguna</dd>
+        </div>
+        <div>
+          <dt class="micro">EDAD</dt>
+          <dd>+18</dd>
+        </div>
+      </dl>
     </div>
 
     <div class="visual">
-      <AngularDecoration class="deco" />
-      <PhonePreview />
+      <AppScreen />
     </div>
   </div>
 </section>
 
 <style>
   .hero {
+    position: relative;
+    overflow: clip;
     padding-block: var(--space-12) var(--space-16);
-    overflow: hidden;
+  }
+
+  /* Marca en contorno a gran escala, cortada por el borde derecho. */
+  .hero :global(.hero-mark) {
+    position: absolute;
+    top: 40px;
+    right: -38%;
+    width: 120%;
+    max-width: none;
   }
 
   .inner {
+    position: relative;
     display: grid;
-    gap: var(--space-12);
+    gap: var(--space-16);
     align-items: center;
   }
 
   .copy {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
     justify-items: start;
-    max-width: 540px;
-  }
-
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
+    min-width: 0;
   }
 
   h1 {
-    font-size: clamp(36px, 7vw, 56px);
-    line-height: 1.06;
-    font-weight: 750;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-size: clamp(54px, 14.5vw, 112px);
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  h1 em {
+    display: block;
+    font-style: italic;
+    color: var(--text-primary);
+  }
+
+  /* La barra verde inclinada del logotipo (LeakLogo). */
+  .slash {
+    display: inline-block;
+    width: 0.16em;
+    height: 0.26em;
+    margin-left: 0.08em;
+    vertical-align: 0.5em;
+    background: var(--accent);
+    clip-path: polygon(55% 0, 100% 0, 45% 100%, 0 100%);
   }
 
   .lead {
+    max-width: 480px;
     font-size: 17px;
-    line-height: 27px;
+    line-height: 26px;
     color: var(--text-secondary);
   }
 
@@ -74,32 +124,63 @@ import { release } from '../config';
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-top: var(--space-2);
   }
 
-  .note {
-    font-size: 13px;
-    line-height: 18px;
+  /* Panel de tres celdas con líneas finas y valores en serif (Ajustes). */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    margin: var(--space-2) 0 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .facts div {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5) 0 0;
+  }
+
+  .facts div + div {
+    padding-left: var(--space-5);
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .facts dt {
     color: var(--text-muted);
   }
 
+  .facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 30px;
+  }
+
   .visual {
-    position: relative;
     display: grid;
     place-items: center;
-    padding-block: var(--space-6);
   }
 
-  .visual :global(.deco) {
-    position: absolute;
-    top: -8px;
-    right: 50%;
-    width: 220px;
-    margin-right: -190px;
+  /* Entrada escalonada, solo CSS. */
+  .reveal {
+    animation: reveal 700ms var(--ease-standard) var(--d, 0ms) both;
   }
 
-  .visual :global(.phone) {
-    position: relative;
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @media (max-width: 380px) {
+    .facts div {
+      padding-right: var(--space-4);
+    }
+
+    .facts div + div {
+      padding-left: var(--space-4);
+    }
   }
 
   @media (min-width: 900px) {
@@ -107,8 +188,19 @@ import { release } from '../config';
       padding-block: var(--space-16) var(--space-24);
     }
 
+    .hero :global(.hero-mark) {
+      top: -40px;
+      right: -6%;
+      width: 760px;
+    }
+
     .inner {
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-12);
+    }
+
+    .visual {
+      padding-right: var(--space-6);
     }
   }
 </style>

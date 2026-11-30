@@ -1,0 +1,94 @@
+---
+/**
+ * Captura real de la pantalla Biblioteca (src/assets/biblioteca.jpeg, 803×1600),
+ * optimizada por astro:assets. Va en un marco recto con línea fina y la barra
+ * verde inclinada de la navegación, sobre un hueco girado como los del collage
+ * de Explorar.
+ */
+import { Image } from 'astro:assets';
+import shot from '../assets/biblioteca.jpeg';
+import LogoMark from './LogoMark.astro';
+---
+
+<figure class="screen">
+  <span class="slot" aria-hidden="true"></span>
+  <div class="frame">
+    <span class="bar" aria-hidden="true"></span>
+    <Image
+      src={shot}
+      alt="Pantalla Biblioteca de Leak: el título en serif, las pestañas Todo, Fotos y Vídeos, el botón Explorar y la barra de navegación."
+      widths={[300, 600, 803]}
+      sizes="(min-width: 900px) 320px, 280px"
+      format="webp"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <figcaption class="micro">
+    <LogoMark size={14} />
+    CAPTURA REAL · BIBLIOTECA
+  </figcaption>
+</figure>
+
+<style>
+  .screen {
+    position: relative;
+    margin: 0;
+    width: 280px;
+    animation: rise 900ms var(--ease-standard) 250ms both;
+  }
+
+  @media (min-width: 900px) {
+    .screen {
+      width: 320px;
+    }
+  }
+
+  /* Hueco girado detrás de la captura (collage de Explorar). */
+  .slot {
+    position: absolute;
+    inset: 0 0 32px;
+    border: 1px solid var(--border-visible);
+    transform: rotate(4deg) translate(14px, 6px);
+  }
+
+  .frame {
+    position: relative;
+    padding: 8px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    transform: rotate(-2deg);
+  }
+
+  /* Barra verde inclinada de 18×3 del destino activo (LeakNavigationBar), más ancha. */
+  .bar {
+    position: absolute;
+    top: -2px;
+    left: 28px;
+    width: 44px;
+    height: 3px;
+    background: var(--accent);
+    transform: skewX(-30deg);
+  }
+
+  .frame :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    color: var(--text-muted);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+</style>

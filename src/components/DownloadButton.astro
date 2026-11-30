@@ -1,5 +1,8 @@
 ---
-/** Botón principal de descarga del APK. Lee la URL y la versión de config.ts. */
+/**
+ * Botón principal de descarga del APK (FilledButton de Leak: verde, texto
+ * berenjena y esquinas cortadas). Lee la URL y la versión de config.ts.
+ */
 import Icon from './Icon.astro';
 import { release } from '../config';
 
@@ -17,6 +20,6 @@ const { label = 'Descargar APK' } = Astro.props;
   type="application/vnd.android.package-archive"
   aria-label={`${label}, versión ${release.version}, ${release.size}`}
 >
-  <Icon name="download" size={20} />
+  <Icon name="download" size={18} />
   {label}
 </a>

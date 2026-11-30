@@ -1,0 +1,53 @@
+---
+/**
+ * LeakWatermark: la marca de Leak en contorno crema muy tenue, detrás del
+ * contenido (leak/lib/core/widgets/decorations.dart). Con `draw`, el trazo se
+ * dibuja una vez al cargar (solo CSS; sin movimiento con prefers-reduced-motion).
+ * Decoración pura: sin eventos y oculta a los lectores de pantalla.
+ */
+interface Props {
+  class?: string;
+  draw?: boolean;
+}
+
+const { class: className, draw = false } = Astro.props;
+---
+
+<svg
+  class:list={['watermark', { draw }, className]}
+  viewBox="222 248 580 527"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    pathLength="1"
+    vector-effect="non-scaling-stroke"
+    d="M315 263H787L748 380L472 642H708L669 760H237L276 642L551 380H276Z"></path>
+</svg>
+
+<style>
+  .watermark {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  path {
+    stroke: var(--text-primary);
+    stroke-opacity: 0.07;
+    stroke-width: 1.2;
+    stroke-linejoin: miter;
+  }
+
+  .draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.4s var(--ease-standard) 0.2s forwards;
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

@@ -1,4 +1,8 @@
 ---
+/**
+ * Pasos de instalación como el índice de categorías de Explorar: celdas
+ * rellenas con el número en verde voltio y en serif.
+ */
 const steps = [
   {
     title: 'Descarga el APK',
@@ -18,16 +22,15 @@ const steps = [
 <section id="instalar" class="section" aria-labelledby="instalar-title">
   <div class="container">
     <div class="section-head">
+      <p class="micro section-label">3 PASOS · MENOS DE UN MINUTO</p>
       <h2 id="instalar-title" class="section-title">Cómo instalar</h2>
-      <p class="section-lead">
-        Leak no está en Google Play. Se instala a mano en menos de un minuto.
-      </p>
+      <p class="section-lead">Leak no está en Google Play. Se instala a mano.</p>
     </div>
 
     <ol class="steps">
       {
         steps.map((step, i) => (
-          <li class="card step">
+          <li class="step">
             <span class="num" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
@@ -39,8 +42,8 @@ const steps = [
     </ol>
 
     <p class="update">
-      <strong>¿Ya la tienes?</strong> Exporta una copia de seguridad desde Ajustes y después instala
-      la versión nueva encima de la anterior.
+      <span class="micro section-label">¿YA LA TIENES?</span>
+      Exporta una copia de seguridad desde Ajustes y después instala la versión nueva encima de la anterior.
     </p>
   </div>
 </section>
@@ -48,7 +51,7 @@ const steps = [
 <style>
   .steps {
     display: grid;
-    gap: var(--space-3);
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -64,21 +67,28 @@ const steps = [
     display: grid;
     align-content: start;
     gap: var(--space-2);
-    padding: var(--space-5);
+    padding: var(--space-6) var(--space-5) var(--space-8);
+    background: var(--bg-card);
+    border-radius: var(--radius-tile);
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .step:hover {
+    background: var(--bg-card-raised);
   }
 
   .num {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 600;
+    margin-bottom: var(--space-6);
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 0.9;
     color: var(--accent);
-    margin-bottom: var(--space-2);
   }
 
   h3 {
-    font-size: 16px;
-    line-height: 21px;
-    font-weight: 700;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
   }
 
   p {
@@ -88,12 +98,10 @@ const steps = [
   }
 
   .update {
-    margin-top: var(--space-6);
-    color: var(--text-muted);
-  }
-
-  .update strong {
-    color: var(--text-primary);
-    font-weight: 600;
+    display: grid;
+    gap: var(--space-2);
+    max-width: 640px;
+    margin-top: var(--space-8);
+    color: var(--text-secondary);
   }
 </style>
