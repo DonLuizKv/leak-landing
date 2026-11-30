@@ -1,0 +1,99 @@
+---
+const steps = [
+  {
+    title: 'Descarga el APK',
+    text: 'Abre esta página en el teléfono y toca «Descargar APK».',
+  },
+  {
+    title: 'Permite la instalación',
+    text: 'La primera vez, Android te pedirá permitir apps de origen desconocido para tu navegador o tu gestor de archivos.',
+  },
+  {
+    title: 'Abre el archivo',
+    text: 'Toca el APK descargado y luego «Instalar». Leak aparecerá con el resto de tus apps.',
+  },
+];
+---
+
+<section id="instalar" class="section" aria-labelledby="instalar-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="instalar-title" class="section-title">Cómo instalar</h2>
+      <p class="section-lead">
+        Leak no está en Google Play. Se instala a mano en menos de un minuto.
+      </p>
+    </div>
+
+    <ol class="steps">
+      {
+        steps.map((step, i) => (
+          <li class="card step">
+            <span class="num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="update">
+      <strong>¿Ya la tienes?</strong> Exporta una copia de seguridad desde Ajustes y después instala
+      la versión nueva encima de la anterior.
+    </p>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .step {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: var(--space-2);
+  }
+
+  h3 {
+    font-size: 16px;
+    line-height: 21px;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  .update {
+    margin-top: var(--space-6);
+    color: var(--text-muted);
+  }
+
+  .update strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,151 @@
+---
+import AngularDecoration from './AngularDecoration.astro';
+import DownloadButton from './DownloadButton.astro';
+import LogoMark from './LogoMark.astro';
+import { release } from '../config';
+
+const date = new Intl.DateTimeFormat('es', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(release.date));
+---
+
+<section id="descargar" class="section" aria-labelledby="descargar-title" tabindex="-1">
+  <div class="container">
+    <div class="card panel">
+      <AngularDecoration class="deco" />
+
+      <div class="head">
+        <LogoMark size={48} />
+        <div>
+          <h2 id="descargar-title">Descarga Leak</h2>
+          <p class="sub">Para Android · APK</p>
+        </div>
+      </div>
+
+      <dl class="meta">
+        <div>
+          <dt>Versión</dt>
+          <dd>{release.version}</dd>
+        </div>
+        <div>
+          <dt>Publicada</dt>
+          <dd><time datetime={release.date}>{date}</time></dd>
+        </div>
+        <div>
+          <dt>Tamaño</dt>
+          <dd>{release.size}</dd>
+        </div>
+      </dl>
+
+      <div class="cta">
+        <DownloadButton />
+      </div>
+
+      {
+        release.sha256 && (
+          <p class="hash">
+            SHA-256 <code>{release.sha256}</code>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  section:focus {
+    outline: none;
+  }
+
+  .panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-6);
+    max-width: 720px;
+    padding: var(--space-8) var(--space-6);
+    background: var(--bg-card);
+  }
+
+  @media (min-width: 640px) {
+    .panel {
+      padding: var(--space-12);
+    }
+  }
+
+  .panel :global(.deco) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 180px;
+    opacity: 0.85;
+  }
+
+  .head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  h2 {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .sub {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-muted);
+  }
+
+  .meta {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: var(--space-8);
+    margin: 0;
+  }
+
+  .meta div {
+    display: grid;
+    gap: 2px;
+  }
+
+  dt {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 21px;
+    font-weight: 650;
+  }
+
+  .hash {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .hash code {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 420px) {
+    .meta {
+      gap: var(--space-5);
+    }
+  }
+</style>

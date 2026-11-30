@@ -2,11 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Install from '../components/Install.astro';
+import Download from '../components/Download.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 ---
 
 <BaseLayout>
   <SiteHeader />
-  <main>
+  <main id="contenido">
     <Hero />
+    <Features />
+    <Install />
+    <Download />
   </main>
+  <SiteFooter />
 </BaseLayout>

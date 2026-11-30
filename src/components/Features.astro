@@ -1,0 +1,155 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+const features: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'library',
+    title: 'Biblioteca',
+    text: 'Guarda álbumes y ordénalos por categorías. Elige entre cuadrícula, mosaico o lista.',
+  },
+  {
+    icon: 'search',
+    title: 'Explorar',
+    text: 'Busca en todas tus fuentes a la vez o entra por categoría y abre el catálogo completo.',
+  },
+  {
+    icon: 'play',
+    title: 'Visor y reproductor',
+    text: 'Fotos con zoom y pase de diapositivas. Vídeos con gestos, velocidad 2× y lista de reproducción.',
+  },
+  {
+    icon: 'broadcast',
+    title: 'Fuentes',
+    text: 'EroMe, Bunkr y Turbo. Activa solo las que quieras usar desde Ajustes.',
+  },
+  {
+    icon: 'cloudUp',
+    title: 'Copia de seguridad',
+    text: 'Exporta tu biblioteca a un archivo JSON y restáurala en otro teléfono.',
+  },
+  {
+    icon: 'moon',
+    title: 'Modo AMOLED',
+    text: 'Negro puro para pantallas OLED, con la misma interfaz oscura de siempre.',
+  },
+];
+---
+
+<section id="funciones" class="section" aria-labelledby="funciones-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="funciones-title" class="section-title">Qué hace Leak</h2>
+      <p class="section-lead">
+        Una app pensada para ver y organizar, no para acumular archivos.
+      </p>
+    </div>
+
+    <ul class="grid">
+      {
+        features.map((f) => (
+          <li class="card feature">
+            <span class="icon">
+              <Icon name={f.icon} size={24} />
+            </span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="card privacy">
+      <span class="icon accent">
+        <Icon name="shield" size={24} />
+      </span>
+      <div>
+        <h3>Sin cuentas ni notificaciones</h3>
+        <p>
+          En el teléfono solo se guarda el JSON de tu biblioteca. Las fotos y los vídeos se ven en
+          streaming y no ocupan espacio.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .feature {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    transition: border-color var(--duration-base) var(--ease-standard);
+  }
+
+  .feature:hover {
+    border-color: var(--border-visible);
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--space-2);
+    background: var(--bg-card-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    color: var(--icon-neutral);
+  }
+
+  .icon.accent {
+    flex: none;
+    margin-bottom: 0;
+    background: var(--accent-soft);
+    border-color: rgb(255 90 31 / 40%);
+    color: var(--accent);
+  }
+
+  h3 {
+    font-size: 16px;
+    line-height: 21px;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  .privacy {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    margin-top: var(--space-3);
+    padding: var(--space-5);
+    /* Fondo ligeramente cálido, como la subtarjeta anidada de Ajustes. */
+    background: linear-gradient(90deg, rgb(255 90 31 / 7%), transparent 60%), var(--bg-card);
+  }
+
+  .privacy div {
+    display: grid;
+    gap: var(--space-1);
+  }
+</style>

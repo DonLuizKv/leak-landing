@@ -1,0 +1,94 @@
+---
+import LogoMark from './LogoMark.astro';
+import { release, site } from '../config';
+
+const year = new Date(release.date).getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <svg class="mesh" viewBox="0 0 320 200" fill="none" aria-hidden="true" focusable="false">
+    {
+      Array.from({ length: 9 }, (_, i) => (
+        <path
+          d={`M0 ${200 - i * 14} C 80 ${150 - i * 14}, 160 ${230 - i * 14}, 320 ${120 - i * 14}`}
+          stroke="#FF5A1F"
+          stroke-width="1"
+          opacity={0.08 + i * 0.03}
+        />
+      ))
+    }
+  </svg>
+
+  <div class="container inner">
+    <div class="identity">
+      <LogoMark size={32} />
+      <div>
+        <p class="name">Leak <span class="version">v{release.version}</span></p>
+        <p class="tagline">{site.tagline}</p>
+      </div>
+    </div>
+
+    <p class="legal">
+      Contenido para mayores de 18 años. Leak no aloja fotos ni vídeos: muestra lo que publican
+      las fuentes que activas.
+    </p>
+
+    <p class="copy">© {year} Leak</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-inset);
+  }
+
+  .mesh {
+    position: absolute;
+    right: -40px;
+    bottom: -20px;
+    width: 360px;
+    pointer-events: none;
+  }
+
+  .inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-12);
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .name {
+    font-size: 16px;
+    line-height: 21px;
+    font-weight: 700;
+  }
+
+  .version {
+    margin-left: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .tagline,
+  .legal,
+  .copy {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-muted);
+  }
+
+  .legal {
+    max-width: 520px;
+  }
+</style>
