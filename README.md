@@ -1,113 +1,149 @@
-# leak-landing
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Leak, gestor de álbumes multimedia para Android" width="100%">
+</p>
 
-Página de descarga de **Leak**, la app para Android que reúne álbumes de fotos y vídeos en una biblioteca local con visor y reproductor nativos. Es un sitio estático hecho con [Astro](https://astro.build): una sola página, sin JavaScript en el cliente, con el botón para descargar el APK.
+<p align="center">
+  <a href="https://github.com/DonLuizKv/leak-landing/releases/latest"><img alt="Última versión" src="https://img.shields.io/github/v/release/DonLuizKv/leak-landing?style=flat-square&label=versi%C3%B3n&labelColor=2B1D2F&color=B6F500"></a>
+  <a href="https://github.com/DonLuizKv/leak-landing/releases"><img alt="Descargas" src="https://img.shields.io/github/downloads/DonLuizKv/leak-landing/total?style=flat-square&label=descargas&labelColor=2B1D2F&color=E8DCC6"></a>
+  <img alt="Android" src="https://img.shields.io/badge/Android-APK-E8DCC6?style=flat-square&labelColor=2B1D2F">
+  <img alt="Solo mayores de 18 años" src="https://img.shields.io/badge/edad-%2B18-B6F500?style=flat-square&labelColor=2B1D2F">
+</p>
 
-El diseño sigue el sistema de diseño actual de la app con su paleta oficial, **Leak** (noche berenjena, crema almendra y verde voltio), sus fuentes (Instrument Serif y Space Grotesk) y sus componentes. Las decisiones y de dónde sale cada valor están en [`docs/DESIGN.md`](docs/DESIGN.md).
+<h3 align="center">Tus álbumes, <em>en un solo lugar.</em></h3>
 
-## Requisitos
+<p align="center">
+  Leak reúne álbumes de fotos y vídeos en una biblioteca que vive en tu teléfono,<br>
+  con visor y reproductor nativos. Sin cuentas y sin llenar tu almacenamiento.
+</p>
 
-- Node.js 22 o superior (probado con Node 24).
-- npm.
+<p align="center">
+  <a href="https://github.com/DonLuizKv/leak-landing/releases/download/v1.5.1/leak-v1.5.1.apk"><img alt="Descargar Leak 1.5.1 para Android" src="https://img.shields.io/badge/%E2%86%93%20%20Descargar%20APK-1.5.1%20%C2%B7%2058%20MB-B6F500?style=for-the-badge&labelColor=B6F500&color=2B1D2F"></a>
+</p>
 
-## Uso
+<br>
 
-```sh
-npm install
-npm run dev       # servidor de desarrollo en http://localhost:4321
-npm run build     # genera el sitio estático en dist/
-npm run preview   # sirve dist/ para revisarlo antes de publicar
-npm run check     # comprueba tipos y plantillas de Astro
-```
+<table>
+  <tr>
+    <td width="42%" valign="top">
+      <img src="src/assets/biblioteca.jpeg" alt="Pantalla Biblioteca de Leak" width="100%">
+      <p align="center"><sub>CAPTURA REAL · BIBLIOTECA</sub></p>
+    </td>
+    <td width="58%" valign="top">
 
-En Windows, si PowerShell bloquea `npm` por la política de ejecución, usa `npm.cmd` en su lugar.
+### Qué hace Leak
 
-## Estructura
+**`01` Biblioteca**<br>
+Guarda álbumes y ordénalos por categorías. Elige entre cuadrícula, mosaico o lista.
+
+**`02` Explorar**<br>
+Busca en todas tus fuentes a la vez o entra por categoría y recorre el catálogo completo.
+
+**`03` Visor y reproductor**<br>
+Fotos con zoom y pase de diapositivas. Vídeos con gestos, velocidad 2× y lista de reproducción.
+
+**`04` Fuentes**<br>
+EroMe, Bunkr y Turbo. Activa solo las que quieras desde Ajustes.
+
+**`05` Copia de seguridad**<br>
+Exporta tu biblioteca a un archivo JSON y restáurala en otro teléfono.
+
+**`06` Negro puro**<br>
+Modo AMOLED para pantallas OLED, con la misma interfaz de siempre.
+
+</td>
+  </tr>
+</table>
+
+## Lo tuyo se queda contigo
+
+> [!NOTE]
+> **Sin cuentas ni notificaciones.** En el teléfono solo se guarda el JSON de tu biblioteca, que es también tu copia de seguridad. Las fotos y los vídeos se ven en streaming: no se descargan ni ocupan espacio.
+
+Leak no aloja ninguna foto ni ningún vídeo. Muestra lo que publican las fuentes que tú activas y te deja decidir qué guardar y qué no.
+
+## Fuentes
+
+<table>
+  <tr>
+    <td align="center" width="33%"><h3>EroMe</h3></td>
+    <td align="center" width="33%"><h3>Bunkr</h3></td>
+    <td align="center" width="33%"><h3>Turbo</h3></td>
+  </tr>
+</table>
+
+Actívalas o desactívalas cuando quieras en **Ajustes → Fuentes**.
+
+## Instalar
+
+Leak no está en Google Play. Se instala a mano en menos de un minuto.
+
+| Paso | |
+| :---: | --- |
+| **`01`** | Abre la [última versión](https://github.com/DonLuizKv/leak-landing/releases/latest) desde el teléfono y descarga `leak-v1.5.1.apk`. |
+| **`02`** | La primera vez, Android te pedirá permitir apps de origen desconocido para tu navegador o tu gestor de archivos. |
+| **`03`** | Abre el APK descargado y toca **Instalar**. Leak aparecerá con el resto de tus apps. |
+
+**¿Ya tienes Leak?** Exporta una copia de seguridad desde Ajustes e instala la versión nueva encima de la anterior. Tu biblioteca y tus ajustes se conservan.
+
+<details>
+<summary><b>Verificar la descarga (SHA-256)</b></summary>
+
+<br>
+
+El APK de la 1.5.1 tiene este SHA-256:
 
 ```text
-leak-landing/
-├── astro.config.mjs        Salida estática
-├── public/
-│   ├── favicon.svg         Marca de Leak sobre noche berenjena
-│   └── fonts/              Space Grotesk e Instrument Serif de la app, con sus licencias OFL
-├── src/
-│   ├── config.ts           Versión, fecha, tamaño, URL y SHA-256 del APK (lo único que cambia en cada versión)
-│   ├── env.d.ts            Tipos de las variables PUBLIC_*
-│   ├── assets/
-│   │   └── biblioteca.jpeg Captura real de la pantalla Biblioteca (astro:assets la convierte a WebP)
-│   ├── layouts/
-│   │   └── BaseLayout.astro  <head>, metadatos, precarga de fuentes y estilos globales
-│   ├── pages/
-│   │   └── index.astro     Composición de la página
-│   ├── components/
-│   │   ├── SiteHeader.astro      Barra superior con LeakLogo y botón cuadrado de descarga
-│   │   ├── Hero.astro            Titular serif, botón de descarga, panel de datos y marca en contorno
-│   │   ├── AppScreen.astro       Captura de la Biblioteca en un marco recto
-│   │   ├── Sources.astro         Franja con EroMe, Bunkr y Turbo
-│   │   ├── Features.astro        Funciones como las tarjetas numeradas de Ajustes y aviso de privacidad
-│   │   ├── Install.astro         Pasos para instalar el APK como el índice de categorías
-│   │   ├── Download.astro        Panel de descarga con versión, tamaño, fecha y SHA-256
-│   │   ├── SiteFooter.astro      Pie de Ajustes: marca, versión y aviso +18
-│   │   ├── DownloadButton.astro  Botón principal con esquinas cortadas (lee config.ts)
-│   │   ├── Brand.astro           LeakLogo: marca + «Leak» en serif cursiva + barra verde
-│   │   ├── LogoMark.astro        LeakMark: la «Z» angular con el degradado de marca
-│   │   ├── Watermark.astro       LeakWatermark: la marca en contorno crema muy tenue
-│   │   └── Icon.astro            Iconos lineales de 24 px con remates rectos
-│   └── styles/
-│       ├── tokens.css      Paleta Leak, espaciado, formas, fuentes y movimiento
-│       └── global.css      @font-face, reset, escala tipográfica, botones y secciones
-└── docs/
-    └── DESIGN.md           Cómo se aplica leak/docs/DESIGN.md a la landing
+8648d834fd31104ac2039a1843d7f7a84707ae42c07daeeb25ca149308dea537
 ```
 
-## Publicar una versión
+Compruébalo en Windows con PowerShell:
 
-El APK no se guarda en este repositorio (`*.apk` está en `.gitignore`). Se sube como asset de una release de este mismo repositorio, [DonLuizKv/leak-landing](https://github.com/DonLuizKv/leak-landing/releases), y la página enlaza a él. El código de la app vive en un repositorio privado aparte.
+```powershell
+(Get-FileHash .\leak-v1.5.1.apk -Algorithm SHA256).Hash.ToLower()
+```
 
-1. Compila el APK en el proyecto de la app:
+O en macOS y Linux:
 
-   ```sh
-   cd ../leak
-   flutter build apk --release
-   ```
+```sh
+shasum -a 256 leak-v1.5.1.apk
+```
 
-   El archivo queda en `build/app/outputs/flutter-apk/` (por ejemplo, `leak-v1.5.1.apk`; el de la 1.5.1 pesa 60 275 582 bytes, unos 58 MB).
+</details>
 
-2. Actualiza `src/config.ts` con la versión de `leak/pubspec.yaml` (sin el `+build`), la fecha de `leak/CHANGELOG.md` y el tamaño aproximado del archivo.
+## Preguntas frecuentes
 
-3. Calcula el SHA-256 para que los usuarios puedan verificar la descarga:
+<details>
+<summary><b>¿Necesito crear una cuenta?</b></summary>
+<br>
+No. Leak no tiene cuentas ni inicio de sesión. Abres la app y empiezas a usarla.
+</details>
 
-   ```powershell
-   (Get-FileHash ..\leak\build\app\outputs\flutter-apk\leak-v1.5.1.apk -Algorithm SHA256).Hash.ToLower()
-   ```
+<details>
+<summary><b>¿Ocupa mucho espacio?</b></summary>
+<br>
+Solo lo que pesa la app. Las fotos y los vídeos se reproducen en streaming, y la biblioteca es un archivo JSON pequeño.
+</details>
 
-   Pégalo en `sha256` de `src/config.ts` o pásalo como `PUBLIC_APK_SHA256` al compilar. Si está vacío, la página no lo muestra. El de la 1.5.1 es `8648d834fd31104ac2039a1843d7f7a84707ae42c07daeeb25ca149308dea537`.
+<details>
+<summary><b>¿Cómo paso mi biblioteca a otro teléfono?</b></summary>
+<br>
+En Ajustes, exporta la copia de seguridad. Instala Leak en el otro teléfono y restaura ese archivo.
+</details>
 
-4. Crea la release con el APK en este repositorio, `DonLuizKv/leak-landing`. El tag es la versión de la app y el nombre del asset debe coincidir con `fileName` de `src/config.ts`:
+<details>
+<summary><b>¿Por qué Android dice que la app es de origen desconocido?</b></summary>
+<br>
+Porque no viene de Google Play. Es el aviso normal para cualquier APK que se instala a mano. Si quieres asegurarte de que el archivo es el original, compara su SHA-256 con el de arriba.
+</details>
 
-   ```sh
-   gh release create v1.5.1 ../leak/build/app/outputs/flutter-apk/leak-v1.5.1.apk \
-     -R DonLuizKv/leak-landing --target main --title "Leak 1.5.1" --notes-file notas.md
-   ```
+<br>
 
-   Las notas deben explicar la instalación e incluir el SHA-256 y el aviso +18. No enlaces el repositorio de la app.
+---
 
-5. Compila y despliega el sitio (`npm run build` y sube `dist/`).
+<p align="center">
+  <sub><b>Contenido para mayores de 18 años.</b> Leak no aloja fotos ni vídeos: muestra lo que publican las fuentes que activas.</sub>
+</p>
 
-La URL por defecto es `https://github.com/DonLuizKv/leak-landing/releases/download/v<versión>/leak-v<versión>.apk`, la de `apkUrl` en `src/config.ts`. Los assets de un repositorio privado no se pueden descargar sin sesión, así que `DonLuizKv/leak-landing` tiene que ser público para que funcione la descarga. Para alojar el APK en otro sitio, usa `PUBLIC_APK_URL`.
-
-La release de la 1.5.1 ya está publicada: [v1.5.1](https://github.com/DonLuizKv/leak-landing/releases/tag/v1.5.1).
-
-## Variables de entorno
-
-Son opcionales y se leen al compilar (ver `.env.example`).
-
-| Variable | Uso |
-| --- | --- |
-| `PUBLIC_APK_URL` | URL absoluta del APK. Sustituye la de la release en `DonLuizKv/leak-landing`. |
-| `PUBLIC_APK_SHA256` | SHA-256 del APK publicado. Tiene prioridad sobre `sha256` de `config.ts` si está definida. |
-
-## Despliegue
-
-`dist/` es HTML y CSS estáticos, así que sirve cualquier hosting estático (GitHub Pages, Cloudflare Pages, Netlify, Vercel). Comando de compilación: `npm run build`. Directorio de salida: `dist`.
-
-La página lleva `noindex, nofollow` y `rating: adult` porque la app es para mayores de 18 años.
+<p align="center">
+  <sub>Este repositorio contiene la página de descarga de Leak y publica sus versiones. ¿Quieres trabajar en la página? Lee <a href="docs/DESARROLLO.md">docs/DESARROLLO.md</a>.</sub>
+</p>

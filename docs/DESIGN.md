@@ -94,10 +94,10 @@ Solo CSS, sin JavaScript en el cliente:
 
 ## Contenido
 
-Lo que dice la página sigue `LEAK.md`:
+Reglas del texto de la página:
 
 - No se mencionan sesiones, cuentas ni notificaciones, salvo para decir que no existen.
-- Solo se nombran las fuentes EroMe, Bunkr y Turbo, y nada indica que haya un servidor propio.
+- Solo se nombran las fuentes EroMe, Bunkr y Turbo.
 - Se presenta el modo AMOLED («Negro puro») como opción de diseño; no se mencionan temas, paletas ni idiomas.
 - Lo único que guarda la app es el JSON de la biblioteca, que es también la copia de seguridad.
 - Aviso +18 en la portada y el pie, y `noindex, nofollow` y `rating: adult` en el `<head>`.
