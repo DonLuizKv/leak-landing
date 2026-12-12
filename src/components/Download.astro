@@ -7,7 +7,11 @@
 import DownloadButton from './DownloadButton.astro';
 import LogoMark from './LogoMark.astro';
 import Watermark from './Watermark.astro';
-import { release } from '../config';
+import { releasesRepo } from '../config';
+import { getRelease, noteBullets } from '../release';
+
+const release = await getRelease();
+const notes = noteBullets(release.notes);
 
 const date = new Intl.DateTimeFormat('es', {
   day: 'numeric',
@@ -58,6 +62,24 @@ const date = new Intl.DateTimeFormat('es', {
           </p>
         )
       }
+
+      <div class="more">
+        {
+          notes.length > 0 && (
+            <div class="notes">
+              <p class="micro">NOVEDADES DE LA {release.version}</p>
+              <ul>
+                {notes.map((note) => (
+                  <li>{note}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        <a class="micro all" href={`https://github.com/${releasesRepo}/releases`}>
+          TODAS LAS VERSIONES ↗
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -101,7 +123,8 @@ const date = new Intl.DateTimeFormat('es', {
   .head,
   .meta,
   .cta,
-  .hash {
+  .hash,
+  .more {
     position: relative;
   }
 
@@ -188,6 +211,58 @@ const date = new Intl.DateTimeFormat('es', {
     overflow-wrap: anywhere;
   }
 
+  .more {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 560px;
+  }
+
+  .notes {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .notes .micro,
+  .all {
+    color: var(--text-muted);
+  }
+
+  .notes ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Viñeta cuadrada verde, como en las novedades de la app. */
+  .notes li {
+    position: relative;
+    padding-left: var(--space-5);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  .notes li::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+  }
+
+  .all {
+    justify-self: start;
+    text-decoration: none;
+  }
+
+  .all:hover {
+    color: var(--accent);
+  }
+
   @media (min-width: 640px) {
     .panel {
       padding: var(--space-12);
@@ -215,7 +290,7 @@ const date = new Intl.DateTimeFormat('es', {
     }
 
     .head {
-      grid-row: span 3;
+      grid-row: span 4;
       align-self: start;
     }
 

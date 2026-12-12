@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DonLuizKv/leak-landing/releases/download/v1.5.1/leak-v1.5.1.apk"><img alt="Descargar Leak 1.5.1 para Android" src="https://img.shields.io/badge/%E2%86%93%20%20Descargar%20APK-1.5.1%20%C2%B7%2058%20MB-B6F500?style=for-the-badge&labelColor=B6F500&color=2B1D2F"></a>
+  <a href="https://github.com/DonLuizKv/leak-landing/releases/latest"><img alt="Descargar la última versión de Leak para Android" src="https://img.shields.io/github/v/release/DonLuizKv/leak-landing?style=for-the-badge&label=%E2%86%93%20%20Descargar%20APK&labelColor=B6F500&color=2B1D2F"></a>
 </p>
 
 <br>
@@ -79,33 +79,29 @@ Leak no está en Google Play. Se instala a mano en menos de un minuto.
 
 | Paso | |
 | :---: | --- |
-| **`01`** | Abre la [última versión](https://github.com/DonLuizKv/leak-landing/releases/latest) desde el teléfono y descarga `leak-v1.5.1.apk`. |
+| **`01`** | Abre la [última versión](https://github.com/DonLuizKv/leak-landing/releases/latest) desde el teléfono y descarga el archivo `leak-vX.Y.Z.apk`. |
 | **`02`** | La primera vez, Android te pedirá permitir apps de origen desconocido para tu navegador o tu gestor de archivos. |
 | **`03`** | Abre el APK descargado y toca **Instalar**. Leak aparecerá con el resto de tus apps. |
 
-**¿Ya tienes Leak?** Exporta una copia de seguridad desde Ajustes e instala la versión nueva encima de la anterior. Tu biblioteca y tus ajustes se conservan.
+**¿Ya tienes Leak?** Desde la 1.6.0, la app te avisa al abrirla cuando hay una versión nueva y la instala desde la propia app. Con una versión anterior, descarga la última e instálala encima: tu biblioteca y tus ajustes se conservan.
 
 <details>
 <summary><b>Verificar la descarga (SHA-256)</b></summary>
 
 <br>
 
-El APK de la 1.5.1 tiene este SHA-256:
+Cada release indica el SHA-256 de su APK en sus notas, y la página de descarga lo muestra junto al botón.
 
-```text
-8648d834fd31104ac2039a1843d7f7a84707ae42c07daeeb25ca149308dea537
-```
-
-Compruébalo en Windows con PowerShell:
+Compruébalo en Windows con PowerShell (cambia el nombre por el del archivo descargado):
 
 ```powershell
-(Get-FileHash .\leak-v1.5.1.apk -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\leak-vX.Y.Z.apk -Algorithm SHA256).Hash.ToLower()
 ```
 
 O en macOS y Linux:
 
 ```sh
-shasum -a 256 leak-v1.5.1.apk
+shasum -a 256 leak-vX.Y.Z.apk
 ```
 
 </details>

@@ -28,8 +28,9 @@ leak-landing/
 │   ├── favicon.svg         Marca de Leak sobre noche berenjena
 │   └── fonts/              Space Grotesk e Instrument Serif de la app, con sus licencias OFL
 ├── src/
-│   ├── config.ts           Versión, fecha, tamaño, URL y SHA-256 del APK (lo único que cambia en cada versión)
-│   ├── env.d.ts            Tipos de las variables PUBLIC_*
+│   ├── config.ts           Repositorio de las releases y textos del sitio
+│   ├── release.ts          Lee la última release de GitHub al compilar (versión, tamaño, enlace, SHA-256, novedades)
+│   ├── env.d.ts            Tipos de las variables de entorno de la compilación
 │   ├── assets/
 │   │   └── biblioteca.jpeg Captura real de la pantalla Biblioteca (astro:assets la convierte a WebP)
 │   ├── layouts/
@@ -43,9 +44,9 @@ leak-landing/
 │   │   ├── Sources.astro         Franja con EroMe, Bunkr y Turbo
 │   │   ├── Features.astro        Funciones como las tarjetas numeradas de Ajustes y aviso de privacidad
 │   │   ├── Install.astro         Pasos para instalar el APK como el índice de categorías
-│   │   ├── Download.astro        Panel de descarga con versión, tamaño, fecha y SHA-256
+│   │   ├── Download.astro        Panel de descarga con versión, tamaño, fecha, SHA-256 y novedades
 │   │   ├── SiteFooter.astro      Pie de Ajustes: marca, versión y aviso +18
-│   │   ├── DownloadButton.astro  Botón principal con esquinas cortadas (lee config.ts)
+│   │   ├── DownloadButton.astro  Botón principal con esquinas cortadas (lee release.ts)
 │   │   ├── Brand.astro           LeakLogo: marca + «Leak» en serif cursiva + barra verde
 │   │   ├── LogoMark.astro        LeakMark: la «Z» angular con el degradado de marca
 │   │   ├── Watermark.astro       LeakWatermark: la marca en contorno crema muy tenue
@@ -59,43 +60,25 @@ leak-landing/
     └── assets/banner.svg   Cabecera del README
 ```
 
+## Versión que muestra la página
+
+La página no lleva la versión escrita a mano. Al compilar, `src/release.ts` lee la release marcada como la última de este repositorio (los borradores nunca salen):
+
+- Primero `latest.json` (`releases/latest/download/latest.json`), que `pnpm release` sube desde la 1.6.0 con la versión, la fecha, el tamaño, el enlace, el SHA-256 y las novedades. Es una descarga normal de github.com, sin el límite de la API.
+- Si la última release no lo tiene, la API de GitHub (`/repos/DonLuizKv/leak-landing/releases/latest`): la versión y el enlace salen del asset `leak-vX.Y.Z.apk`, y el tamaño y el SHA-256, de sus datos. Sin token, la API permite 60 peticiones por hora por IP.
+
+Si GitHub no responde o la release no tiene el APK, la compilación falla a propósito: el despliegue anterior sigue en línea y la página nunca muestra una versión vieja o inventada.
+
 ## Publicar una versión
 
-El APK no se guarda en este repositorio (`*.apk` está en `.gitignore`). Se sube como asset de una release de este mismo repositorio, [DonLuizKv/leak-landing](https://github.com/DonLuizKv/leak-landing/releases), y la página enlaza a él. El código de la app vive en un repositorio privado aparte.
+Las versiones las publica `pnpm release` desde el repositorio de la app (ver `leak/docs/DESARROLLO.md`): crea la release en este repositorio con el APK y `latest.json`. El APK no se guarda en git (`*.apk` está en `.gitignore`). Este repositorio tiene que ser público para que se pueda descargar sin sesión.
 
-1. Compila el APK en el proyecto de la app:
+Después de cada release hay que volver a desplegar la página para que la muestre, porque es estática:
 
-   ```sh
-   cd ../leak
-   flutter build apk --release
-   ```
+- **Automático:** crea un *Deploy Hook* en Vercel (Settings → Git → Deploy Hooks, rama `main`) y guarda su URL en la variable de entorno `LEAK_LANDING_DEPLOY_HOOK` del equipo desde el que publicas. `pnpm release` la llama al terminar.
+- **A mano:** *Redeploy* en Vercel, o `pnpm build` y sube `dist/`.
 
-   El archivo queda en `build/app/outputs/flutter-apk/` (por ejemplo, `leak-v1.5.1.apk`; el de la 1.5.1 pesa 60 275 582 bytes, unos 58 MB).
-
-2. Actualiza `src/config.ts` con la versión de `leak/pubspec.yaml` (sin el `+build`), la fecha de `leak/CHANGELOG.md` y el tamaño aproximado del archivo.
-
-3. Calcula el SHA-256 para que los usuarios puedan verificar la descarga:
-
-   ```powershell
-   (Get-FileHash ..\leak\build\app\outputs\flutter-apk\leak-v1.5.1.apk -Algorithm SHA256).Hash.ToLower()
-   ```
-
-   Pégalo en `sha256` de `src/config.ts` o pásalo como `PUBLIC_APK_SHA256` al compilar. Si está vacío, la página no lo muestra. El de la 1.5.1 es `8648d834fd31104ac2039a1843d7f7a84707ae42c07daeeb25ca149308dea537`.
-
-4. Crea la release con el APK en este repositorio, `DonLuizKv/leak-landing`. El tag es la versión de la app y el nombre del asset debe coincidir con `fileName` de `src/config.ts`:
-
-   ```sh
-   gh release create v1.5.1 ../leak/build/app/outputs/flutter-apk/leak-v1.5.1.apk \
-     -R DonLuizKv/leak-landing --target main --title "Leak 1.5.1" --notes-file notas.md
-   ```
-
-   Las notas deben explicar la instalación e incluir el SHA-256 y el aviso +18. No enlaces el repositorio de la app.
-
-5. Compila y despliega el sitio (`npm run build` y sube `dist/`).
-
-La URL por defecto es `https://github.com/DonLuizKv/leak-landing/releases/download/v<versión>/leak-v<versión>.apk`, la de `apkUrl` en `src/config.ts`. Los assets de un repositorio privado no se pueden descargar sin sesión, así que `DonLuizKv/leak-landing` tiene que ser público para que funcione la descarga. Para alojar el APK en otro sitio, usa `PUBLIC_APK_URL`.
-
-La release de la 1.5.1 ya está publicada: [v1.5.1](https://github.com/DonLuizKv/leak-landing/releases/tag/v1.5.1).
+Si cambias de equipo, sigue «Preparar un equipo para publicar» en `leak/docs/DESARROLLO.md`: explica cómo mover la clave de firma, la sesión de GitHub y la URL del Deploy Hook.
 
 ## Variables de entorno
 
@@ -103,9 +86,7 @@ Son opcionales y se leen al compilar (ver `.env.example`).
 
 | Variable | Uso |
 | --- | --- |
-| `PUBLIC_APK_URL` | URL absoluta del APK. Sustituye la de la release en `DonLuizKv/leak-landing`. |
-| `PUBLIC_APK_SHA256` | SHA-256 del APK publicado. Tiene prioridad sobre `sha256` de `config.ts` si está definida. |
-
+| `GITHUB_TOKEN` | Token de GitHub para leer la release con un límite de peticiones mayor. Sin él, la API permite 60 peticiones por hora. |
 ## Despliegue
 
 `dist/` es HTML y CSS estáticos, así que sirve cualquier hosting estático (GitHub Pages, Cloudflare Pages, Netlify, Vercel). Comando de compilación: `npm run build`. Directorio de salida: `dist`.

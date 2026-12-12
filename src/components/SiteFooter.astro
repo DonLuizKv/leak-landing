@@ -5,7 +5,10 @@
  */
 import LogoMark from './LogoMark.astro';
 import Watermark from './Watermark.astro';
-import { release, site } from '../config';
+import { site } from '../config';
+import { getRelease } from '../release';
+
+const release = await getRelease();
 
 const year = new Date(release.date).getUTCFullYear();
 ---

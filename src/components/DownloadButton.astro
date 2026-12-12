@@ -4,7 +4,9 @@
  * berenjena y esquinas cortadas). Lee la URL y la versión de config.ts.
  */
 import Icon from './Icon.astro';
-import { release } from '../config';
+import { getRelease } from '../release';
+
+const release = await getRelease();
 
 interface Props {
   label?: string;

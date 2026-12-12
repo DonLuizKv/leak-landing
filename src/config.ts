@@ -1,32 +1,11 @@
 /**
- * Datos de la versión publicada. Es el único archivo que hay que tocar al
- * sacar una versión nueva de la app (ver README, «Publicar una versión»).
+ * Datos fijos del sitio. La versión, la fecha, el tamaño, el enlace y el
+ * SHA-256 del APK ya no se escriben a mano: src/release.ts los lee de la
+ * última release de GitHub al compilar.
  */
 
-const version = '1.5.1';
-
-export const release = {
-  /** Versión de la app, igual que `version` en leak/pubspec.yaml (sin el +build). */
-  version,
-  /** Fecha de publicación (ISO 8601), igual que en leak/CHANGELOG.md. */
-  date: '2026-11-30',
-  /** Tamaño aproximado del APK, solo informativo. */
-  size: '58 MB',
-  /** Nombre del archivo que se descarga. */
-  fileName: `leak-v${version}.apk`,
-  /**
-   * URL del APK. Por defecto apunta al asset de la release en este repositorio
-   * (DonLuizKv/leak-landing); se puede sustituir en la compilación con PUBLIC_APK_URL.
-   */
-  apkUrl:
-    import.meta.env.PUBLIC_APK_URL,
-  /**
- * SHA-256 del APK publicado (Get-FileHash del leak-v1.5.1.apk de la release).
- * PUBLIC_APK_SHA256 lo sustituye. Si está vacío, la página no lo muestra.
- */
-  sha256:
-    import.meta.env.PUBLIC_APK_SHA256,
-} as const;
+/** Repositorio público cuyas releases guardan el APK (las publica `pnpm release` en la app). */
+export const releasesRepo = 'DonLuizKv/leak-landing';
 
 export const site = {
   name: 'Leak',

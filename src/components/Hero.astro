@@ -9,7 +9,9 @@
 import AppScreen from './AppScreen.astro';
 import DownloadButton from './DownloadButton.astro';
 import Watermark from './Watermark.astro';
-import { release } from '../config';
+import { getRelease } from '../release';
+
+const release = await getRelease();
 ---
 
 <section class="hero" aria-labelledby="hero-title">
